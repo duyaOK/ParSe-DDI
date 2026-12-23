@@ -1,0 +1,29 @@
+dataset: twosides
+classes: 200
+task: masked_multilabel
+settings: [S0, S1, S2]
+seeds: [33, 42, 49]
+model:
+  gin_layers: 2
+  graph_width: 128
+  graph_dropout: 0.0
+  semantic_widths: [256, 256, 128]
+  projection_dropout: 0.5
+  self_dropout: 0.1
+  value_dropout: 0.1
+  direct_semantic_dropout: 0.2
+  attention_temperature: 0.5
+  head_hidden: 256
+  head_dropout: 0.2
+training:
+  optimizer: Adam
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  scheduler: null
+  batch_size: 256
+  epochs: 100
+  patience: 10
+  shuffle_train: true
+  class_weights: null
+  loss: masked_BCEWithLogits_mean_active
+  checkpoint_metric: validation_micro_AP
